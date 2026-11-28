@@ -124,14 +124,14 @@ public class BikeRideService {
 
     // Helpers
 
-    public BikeRideResponseDTO returnBikeRideResponseDTO(BikeRide bikeRide) {
+    private BikeRideResponseDTO returnBikeRideResponseDTO(BikeRide bikeRide) {
         if (bikeRide.getOrganizer() == null) {
             return BikeRideDTOMapper.toDto(bikeRide);
         }
         return BikeRideDTOMapper.toDto(bikeRide, bikeRide.getOrganizer());
     }
 
-    public List<BikeRideResponseDTO> returnBikeRideResponseDTOs(List<BikeRide> bikeRides) {
+    private List<BikeRideResponseDTO> returnBikeRideResponseDTOs(List<BikeRide> bikeRides) {
         List<BikeRideResponseDTO> bikeRidesReturned = new ArrayList<>();
         for (BikeRide bikeRide : bikeRides) {
             bikeRidesReturned.add(returnBikeRideResponseDTO(bikeRide));
@@ -139,11 +139,11 @@ public class BikeRideService {
         return bikeRidesReturned;
     }
 
-    public BikeRide getBikeRideByBikeRideId(long bikeRideId) {
+    private BikeRide getBikeRideByBikeRideId(long bikeRideId) {
         return bikeRideRepos.findById(bikeRideId).orElseThrow(() -> new ResourceNotFoundException("Bike ride " + bikeRideId + " does not exist."));
     }
 
-    public BikeRideOrganizer getBikeRideOrganizerByOrganizerId(int organizerId) {
+    private BikeRideOrganizer getBikeRideOrganizerByOrganizerId(int organizerId) {
         return bikeRideOrganizerRepos.findById(organizerId).orElseThrow(() -> new ResourceNotFoundException("Bike ride organizer " + organizerId + " does not exist."));
     }
 }

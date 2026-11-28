@@ -92,14 +92,14 @@ public class BikeCommentService {
 
     // Helpers
 
-    public BikeCommentResponseDTO returnBikeRideResponseDTO(BikeComment bikeComment) {
+    private BikeCommentResponseDTO returnBikeRideResponseDTO(BikeComment bikeComment) {
         if (bikeComment.getAuthor() == null) {
             return BikeCommentDTOMapper.toDto(bikeComment, bikeComment.getBike());
         }
         return BikeCommentDTOMapper.toDto(bikeComment, bikeComment.getBike(), bikeComment.getAuthor());
     }
 
-    public List<BikeCommentResponseDTO> returnBikeRideResponseDTOs(List<BikeComment> bikeComments) {
+    private List<BikeCommentResponseDTO> returnBikeRideResponseDTOs(List<BikeComment> bikeComments) {
         List<BikeCommentResponseDTO> bikeCommentsReturned = new ArrayList<>();
         for (BikeComment bikeComment : bikeComments) {
             bikeCommentsReturned.add(returnBikeRideResponseDTO(bikeComment));
@@ -115,7 +115,7 @@ public class BikeCommentService {
         return cyclistRepos.findById(authorId).orElseThrow(() -> new ResourceNotFoundException("Author who is cyclist " + authorId + " does not exist."));
     }
 
-    public BikeComment getBikeCommentByBikeCommentId(long bikeCommentId) {
+    private BikeComment getBikeCommentByBikeCommentId(long bikeCommentId) {
         return bikeCommentRepos.findById(bikeCommentId).orElseThrow(() -> new ResourceNotFoundException("Bike comment " + bikeCommentId + " does not exist."));
     }
 }
